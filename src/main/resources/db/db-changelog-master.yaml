@@ -5,3 +5,5 @@ databaseChangeLog:
       file: db/changes/002-add-status-name-unique.sql
   - include:
       file: db/changes/003-insert-default-statuses.sql
+  - include:
+      file: db/changes/004-create-client-table.sql
