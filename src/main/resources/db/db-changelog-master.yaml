@@ -1,3 +1,7 @@
 databaseChangeLog:
   - include:
       file: db/changes/001-create-account_status-table.sql
+  - include:
+      file: db/changes/002-add-status-name-unique.sql
+  - include:
+      file: db/changes/003-insert-default-statuses.sql
