@@ -9,7 +9,7 @@ CREATE TABLE client (
     document_number VARCHAR NOT NULL,
     document_series VARCHAR NOT NULL,
     document_type VARCHAR NOT NULL,
-    mdm_code BIGINT
+    mdm_code BIGINT NOT NULL
 );
 
 ALTER TABLE client ADD CONSTRAINT client_mdm_code_unique UNIQUE (mdm_code);
