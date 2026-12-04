@@ -7,3 +7,7 @@ databaseChangeLog:
       file: db/changes/003-insert-default-statuses.sql
   - include:
       file: db/changes/004-create-client-table.sql
+  - include:
+      file: db/changes/005-create-account-table.sql
+  - include:
+      file: db/changes/006-add-account-index.sql
