@@ -1,0 +1,6 @@
+--liquibase formatted sql
+
+--changeset setping:007-add-client-status-and-dates
+ ALTER TABLE client ADD COLUMN status VARCHAR NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('ACTIVE', 'BLOCKED', 'DELETED'));
+ ALTER TABLE client ADD COLUMN created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP;
+ ALTER TABLE client ADD COLUMN updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP;

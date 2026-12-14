@@ -11,3 +11,5 @@ databaseChangeLog:
       file: db/changes/005-create-account-table.sql
   - include:
       file: db/changes/006-add-account-index.sql
+  - include:
+      file: db/changes/007-add-client-status-and-dates.sql
