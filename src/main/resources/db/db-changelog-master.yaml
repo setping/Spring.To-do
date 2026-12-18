@@ -13,3 +13,5 @@ databaseChangeLog:
       file: db/changes/006-add-account-index.sql
   - include:
       file: db/changes/007-add-client-status-and-dates.sql
+  - include:
+      file: db/changes/008-client-dates-with-time-zone.sql
