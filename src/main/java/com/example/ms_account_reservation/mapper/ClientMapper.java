@@ -8,6 +8,8 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
+import java.util.List;
+
 @Mapper(componentModel = "spring")
 public interface ClientMapper {
 
@@ -15,6 +17,8 @@ public interface ClientMapper {
     Client toClient(ClientCreateRequest request);
 
     ClientResponse toClientResponse(Client client);
+
+    List<ClientResponse> toClientResponse(List<Client> clients);
 
     @Mapping(target = "status", ignore = true)
     void updateClient(ClientCreateRequest request, @MappingTarget Client client);

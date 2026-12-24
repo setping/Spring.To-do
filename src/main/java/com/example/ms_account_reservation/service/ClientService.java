@@ -1,14 +1,16 @@
 package com.example.ms_account_reservation.service;
 
-import com.example.ms_account_reservation.api.model.ClientCreateRequest;
-import com.example.ms_account_reservation.api.model.ClientResponse;
-import com.example.ms_account_reservation.api.model.ClientResponseExists;
+import com.example.ms_account_reservation.api.model.*;
 import com.example.ms_account_reservation.entity.Client;
 import com.example.ms_account_reservation.entity.ClientStatus;
 import com.example.ms_account_reservation.mapper.ClientMapper;
 import com.example.ms_account_reservation.repository.ClientRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -32,6 +34,23 @@ public class ClientService {
     public ClientResponse getClient(UUID id) {
         Client client = clientRepository.findById(id).orElseThrow();
         return clientMapper.toClientResponse(client);
+    }
+
+    public ClientPage getClients(int page, int size, String fullName, Long mdmCode) {
+        Page<Client> clientsPage = clientRepository.filtered(fullName, mdmCode, PageRequest.of(page, size, Sort.by("createdAt", "id")));
+        List<Client> clients = clientsPage.getContent();
+        List<ClientResponse> clientResponses = clientMapper.toClientResponse(clients);
+
+        PageInfo pageInfo = new PageInfo();
+        pageInfo.pageNumber(clientsPage.getNumber());
+        pageInfo.pageSize(clientsPage.getSize());
+        pageInfo.totalPages(clientsPage.getTotalPages());
+        pageInfo.totalElements(clientsPage.getTotalElements());
+
+        ClientPage clientPage = new ClientPage();
+        clientPage.content(clientResponses);
+        clientPage.pageable(pageInfo);
+        return clientPage;
     }
 
     public ClientResponseExists getClientExists(UUID id) {
