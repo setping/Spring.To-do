@@ -3,6 +3,7 @@ package com.example.ms_account_reservation.service;
 import com.example.ms_account_reservation.api.model.*;
 import com.example.ms_account_reservation.entity.Client;
 import com.example.ms_account_reservation.entity.ClientStatus;
+import com.example.ms_account_reservation.exception.ClientMdmCodeExistsException;
 import com.example.ms_account_reservation.exception.ClientNotFoundException;
 import com.example.ms_account_reservation.mapper.ClientMapper;
 import com.example.ms_account_reservation.repository.ClientRepository;
@@ -27,6 +28,10 @@ public class ClientService {
     }
 
     public ClientResponse createClient(ClientCreateRequest request) {
+        Optional<Client> found = clientRepository.findByMdmCode(request.getMdmCode());
+        if (found.isPresent()) {
+            throw new ClientMdmCodeExistsException();
+        }
         Client client = clientMapper.toClient(request);
         clientRepository.save(client);
         return clientMapper.toClientResponse(client);

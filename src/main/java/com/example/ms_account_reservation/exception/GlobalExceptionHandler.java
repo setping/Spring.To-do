@@ -17,4 +17,14 @@ public class GlobalExceptionHandler {
         errorResponse.statusCode(code.getStatus().value());
         return ResponseEntity.status(code.getStatus()).body(errorResponse);
     }
+
+    @ExceptionHandler(ClientMdmCodeExistsException.class)
+    public ResponseEntity<ErrorResponse> clientMdmCodeExists() {
+        ErrorResponse errorResponse = new ErrorResponse();
+        ErrorCode code = ErrorCode.CLIENT_MDM_CODE_EXISTS;
+        errorResponse.errorCode(code.name());
+        errorResponse.errorDescription(code.getDescription());
+        errorResponse.statusCode(code.getStatus().value());
+        return ResponseEntity.status(code.getStatus()).body(errorResponse);
+    }
 }
