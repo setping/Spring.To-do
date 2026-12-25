@@ -1,0 +1,23 @@
+package com.example.ms_account_reservation.exception;
+
+import org.springframework.http.HttpStatus;
+
+public enum ErrorCode {
+    CLIENT_NOT_FOUND(HttpStatus.NOT_FOUND, "Клиент не найден");
+
+    private final HttpStatus status;
+    private final String description;
+
+    ErrorCode(HttpStatus status, String description) {
+        this.status = status;
+        this.description = description;
+    }
+
+    public HttpStatus getStatus() {
+        return status;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+}

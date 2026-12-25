@@ -3,6 +3,7 @@ package com.example.ms_account_reservation.service;
 import com.example.ms_account_reservation.api.model.*;
 import com.example.ms_account_reservation.entity.Client;
 import com.example.ms_account_reservation.entity.ClientStatus;
+import com.example.ms_account_reservation.exception.ClientNotFoundException;
 import com.example.ms_account_reservation.mapper.ClientMapper;
 import com.example.ms_account_reservation.repository.ClientRepository;
 import org.springframework.data.domain.Page;
@@ -32,7 +33,7 @@ public class ClientService {
     }
 
     public ClientResponse getClient(UUID id) {
-        Client client = clientRepository.findById(id).orElseThrow();
+        Client client = clientRepository.findById(id).orElseThrow(() -> new ClientNotFoundException());
         return clientMapper.toClientResponse(client);
     }
 
@@ -65,14 +66,14 @@ public class ClientService {
     }
 
     public ClientResponse updateClient(ClientCreateRequest request, UUID id) {
-        Client client = clientRepository.findById(id).orElseThrow();
+        Client client = clientRepository.findById(id).orElseThrow(() -> new ClientNotFoundException());
         clientMapper.updateClient(request, client);
         Client updated = clientRepository.save(client);
         return clientMapper.toClientResponse(updated);
     }
 
     public void deleteClient(UUID id) {
-        Client client = clientRepository.findById(id).orElseThrow();
+        Client client = clientRepository.findById(id).orElseThrow(() -> new ClientNotFoundException());
         client.setStatus(ClientStatus.DELETED);
         clientRepository.save(client);
     }
