@@ -1,0 +1,415 @@
+{
+	"info": {
+		"name": "UPG-3. Clients",
+		"description": "Запрос «Delete - 409» требует клиента с активным счётом: нужно вставить счёт через SQL и указать id клиента в переменной clientWithAccountId:\n\ninsert into account (status_id, client_id, account_type, currency_code)\nselect s.id, '<id клиента>', 'CURRENT', 'RUB' from account_status s where s.name = 'NEW';",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create - 201, created",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"Код 201\", () => pm.response.to.have.status(201));",
+							"pm.collectionVariables.set(\"clientId\", pm.response.json().id);"
+						]
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.collectionVariables.set(\"mdmCode\", Date.now());"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/clients",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"clients"
+					]
+				},
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"fullName\": \"Иванов Иван Иванович\",\n    \"citizenship\": \"Россия\",\n    \"clientType\": \"INDIVIDUAL\",\n    \"documentNumber\": \"123456789\",\n    \"documentSeries\": \"AA\",\n    \"documentType\": \"PASSPORT\",\n    \"mdmCode\": {{mdmCode}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create - 409, duplicate mdmCode",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"Код 409\", () => pm.response.to.have.status(409));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/clients",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"clients"
+					]
+				},
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"fullName\": \"Иванов Иван Иванович\",\n    \"citizenship\": \"Россия\",\n    \"clientType\": \"INDIVIDUAL\",\n    \"documentNumber\": \"123456789\",\n    \"documentSeries\": \"AA\",\n    \"documentType\": \"PASSPORT\",\n    \"mdmCode\": {{mdmCode}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create - 400, no mdmCode",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"Код 400\", () => pm.response.to.have.status(400));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/clients",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"clients"
+					]
+				},
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"fullName\": \"Иванов Иван Иванович\",\n    \"citizenship\": \"Россия\",\n    \"clientType\": \"INDIVIDUAL\",\n    \"documentNumber\": \"123456789\",\n    \"documentSeries\": \"AA\",\n    \"documentType\": \"PASSPORT\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get - 200, clients",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"Код 200\", () => pm.response.to.have.status(200));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/clients/{{clientId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"clients",
+						"{{clientId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get - 404, not found with this id",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"Код 404\", () => pm.response.to.have.status(404));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/clients/341d94ae-58a5-45d9-bddb-90d6f4b28c82",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"clients",
+						"341d94ae-58a5-45d9-bddb-90d6f4b28c82"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get - 200, clientPages",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"Код 200\", () => pm.response.to.have.status(200));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/clients",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"clients"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get - 400, minimum size page in request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"Код 400\", () => pm.response.to.have.status(400));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/clients?size=0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"clients"
+					],
+					"query": [
+						{
+							"key": "size",
+							"value": "0"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Put - 200, update fullName",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"Код 200\", () => pm.response.to.have.status(200));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/clients/{{clientId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"clients",
+						"{{clientId}}"
+					]
+				},
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"fullName\": \"Андреев Андрей Андреевич\",\n    \"citizenship\": \"Россия\",\n    \"clientType\": \"INDIVIDUAL\",\n    \"documentNumber\": \"123456789\",\n    \"documentSeries\": \"AA\",\n    \"documentType\": \"PASSPORT\",\n    \"mdmCode\": \"1000123456\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get - 200, exists client",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"Код 200\", () => pm.response.to.have.status(200));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/clients/{{clientId}}/exists",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"clients",
+						"{{clientId}}",
+						"exists"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete - 204, status - deleted",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"Код 204\", () => pm.response.to.have.status(204));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/clients/{{clientId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"clients",
+						"{{clientId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete - 409, client has active accounts",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"Код 409\", () => pm.response.to.have.status(409));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/clients/{{clientWithAccountId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"clients",
+						"{{clientWithAccountId}}"
+					]
+				},
+				"description": "Сначала надо добавить счёт клиенту"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "clientId",
+			"value": ""
+		},
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080/api/v1"
+		},
+		{
+			"key": "clientWithAccountId",
+			"value": "3f44c954-8c2f-4a77-8122-6550108ca342"
+		},
+		{
+			"key": "mdmCode",
+			"value": ""
+		}
+	]
+}
