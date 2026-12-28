@@ -6,7 +6,11 @@ public enum ErrorCode {
     CLIENT_NOT_FOUND(HttpStatus.NOT_FOUND, "Клиент не найден"),
     CLIENT_MDM_CODE_EXISTS(HttpStatus.CONFLICT, "Клиент с таким mdmCode уже существует"),
     INVALID_DATA(HttpStatus.BAD_REQUEST, "Невалидные данные"),
-    CLIENT_HAS_ACTIVE_ACCOUNT(HttpStatus.CONFLICT, "Клиент имеет активные счета");
+    CLIENT_HAS_ACTIVE_ACCOUNT(HttpStatus.CONFLICT, "Клиент имеет активные счета"),
+    INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Неизвестная ошибка"),
+    ADDRESS_NOT_FOUND(HttpStatus.NOT_FOUND, "Адрес не найден"),
+    METHOD_NOT_ALLOWED(HttpStatus.METHOD_NOT_ALLOWED, "Метод не поддерживается"),
+    MEDIA_TYPE_NOT_SUPPORTED(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Неподдерживаемый формат запроса");
 
     private final HttpStatus status;
     private final String description;
