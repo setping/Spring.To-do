@@ -34,6 +34,11 @@ public class GlobalExceptionHandler {
         return toErrorResponse(ErrorCode.CLIENT_MDM_CODE_EXISTS);
     }
 
+    @ExceptionHandler(ClientHasActiveAccountException.class)
+    public ResponseEntity<ErrorResponse> clientHasActiveAccount() {
+        return toErrorResponse(ErrorCode.CLIENT_HAS_ACTIVE_ACCOUNT);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> argumentInvalid(MethodArgumentNotValidException e) {
         String field = e.getFieldError().getField();

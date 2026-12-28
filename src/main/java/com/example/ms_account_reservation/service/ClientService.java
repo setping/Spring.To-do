@@ -3,9 +3,11 @@ package com.example.ms_account_reservation.service;
 import com.example.ms_account_reservation.api.model.*;
 import com.example.ms_account_reservation.entity.Client;
 import com.example.ms_account_reservation.entity.ClientStatus;
+import com.example.ms_account_reservation.exception.ClientHasActiveAccountException;
 import com.example.ms_account_reservation.exception.ClientMdmCodeExistsException;
 import com.example.ms_account_reservation.exception.ClientNotFoundException;
 import com.example.ms_account_reservation.mapper.ClientMapper;
+import com.example.ms_account_reservation.repository.AccountRepository;
 import com.example.ms_account_reservation.repository.ClientRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -21,10 +23,12 @@ public class ClientService {
 
     private final ClientMapper clientMapper;
     private final ClientRepository clientRepository;
+    private final AccountRepository accountRepository;
 
-    public ClientService(ClientMapper clientMapper, ClientRepository clientRepository) {
+    public ClientService(ClientMapper clientMapper, ClientRepository clientRepository, AccountRepository accountRepository) {
         this.clientMapper = clientMapper;
         this.clientRepository = clientRepository;
+        this.accountRepository = accountRepository;
     }
 
     public ClientResponse createClient(ClientCreateRequest request) {
@@ -79,6 +83,9 @@ public class ClientService {
 
     public void deleteClient(UUID id) {
         Client client = clientRepository.findById(id).orElseThrow(() -> new ClientNotFoundException());
+        if (accountRepository.hasActiveAccount(id)) {
+            throw new ClientHasActiveAccountException();
+        }
         client.setStatus(ClientStatus.DELETED);
         clientRepository.save(client);
     }
